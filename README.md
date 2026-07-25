@@ -27,9 +27,3 @@ Backend Jakarta EE 11 (namespace `jakarta.*`) hoàn chỉnh cho đồ án Lập 
 | `10_CHECKLIST_DOI_CHIEU.md` | Đối chiếu UC ↔ Backend ↔ Database |
 | `11_KET_QUA_TONG_HOP.md` | Tóm tắt tổng hợp 14 mục — đọc file này trước |
 | `12_HUONG_DAN_TRIEN_KHAI_TUNG_BUOC.md` | **Làm theo file này khi bắt đầu cài đặt thật** — từng bước cụ thể kèm kết quả cần thấy |
-
-## Giới hạn cần biết
-
-* Code chưa được `mvn compile` thật trong môi trường soạn thảo (không có mạng tới Maven Central) — đã rà soát chéo import/interface-impl thủ công, nhưng nhóm vẫn nên build thử đầu tiên.
-* Cả 21 trang JSP (có route qua `PageServlet`) đều đã gọi API thật (không còn khung rỗng), dùng chung 1 layout menu-trái/nội-dung-phải cho cả User/Staff/Admin (`common/sidebar.jsp` + `js/sidebar.js`) — nhóm có thể tự trau chuốt thêm màu sắc/typography cho khớp Figma prototype nếu muốn đẹp hơn khi bảo vệ.
-* Xem `08_CHUYEN_DOI_SOURCE.md` để biết cách chạy hệ thống ngay cả khi chưa kịp cấu hình JMS/SMTP thật.
