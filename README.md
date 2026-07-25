@@ -9,7 +9,7 @@ Backend Jakarta EE 11 (namespace `jakarta.*`) hoàn chỉnh cho đồ án Lập 
 3. Mở project trong NetBeans (`File → Open Project`, chọn thư mục này).
 4. Sửa `src/main/webapp/WEB-INF/glassfish-resources.xml` cho khớp user/password SQL Server.
 5. Deploy lên GlassFish 8.0+.
-6. Đăng nhập tại `http://localhost:8080/gamedesk-helpdesk/login` bằng tài khoản demo (xem `docs/04_THIET_KE_DATABASE.md`).
+6. Đăng nhập tại `http://localhost:8080/GameDesk-Helpdesk-JavaEE/login` bằng tài khoản demo (xem `docs/04_THIET_KE_DATABASE.md`).
 
 ## Mục lục tài liệu (`docs/`)
 
