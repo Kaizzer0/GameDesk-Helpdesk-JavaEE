@@ -1,6 +1,5 @@
 # PHẦN 3 — DANH SÁCH CÔNG NGHỆ
 
-> **Môi trường tham chiếu của bảng này: JDK 21 + GlassFish 8.0+ (Jakarta EE 11).** Đây là runtime hiện tại của nhóm. Bản đề bài gốc yêu cầu Java EE 8 / GlassFish 5.1 (`javax.*`) — GlassFish 5.1 đã ngừng phát triển và chỉ chạy trên JDK 8-11, nên toàn bộ ngăn xếp đã được nâng cấp lên bản LTS hiện hành. Source code trong gói này **đã dùng đúng namespace `jakarta.*`** (đã rà soát: 0 file còn `javax.*`), nên không cần sửa code khi đổi bảng này — chỉ có tài liệu trước đây ghi sai phiên bản.
 
 | Thành phần | Lựa chọn | Vì sao |
 |---|---|---|
@@ -23,12 +22,4 @@
 | **Giao tiếp Client-Server** | AJAX (Fetch API) gọi Servlet trả JSON | JSP chỉ lo layout tĩnh ban đầu; các thao tác động (tạo ticket, nhận ticket, xem dashboard...) gọi thẳng REST-JSON endpoint, không reload trang — trải nghiệm gần với SPA nhưng vẫn giữ kiến trúc MVC truyền thống |
 | **REST API** | Có, nhưng hiện thực bằng Servlet JSON thuần (không dùng JAX-RS/Jersey) | Đơn giản hóa: không cần thêm khái niệm `@Path/@GET/@Produces` của JAX-RS bên cạnh Servlet — giảm số framework phải học trong 1 đồ án. Nếu nhóm muốn, có thể chuyển sang JAX-RS sau vì Service layer đã tách biệt hoàn toàn khỏi Servlet |
 
-## Vì sao KHÔNG dùng (và khác biệt so với tài liệu gốc)
 
-| Công nghệ trong tài liệu gốc | Quyết định | Lý do |
-|---|---|---|
-| Spring Boot 3.x | ❌ Bỏ | Xung đột với yêu cầu EJB/GlassFish — xem `01_PHAN_TICH_HE_THONG.md` mục 7 #1 |
-| React 18 (SPA rời) | ❌ Bỏ, thay bằng JSP+AJAX | Không khớp mô hình triển khai WAR trên GlassFish theo đề bài — xem mục 7 #2 |
-| Redis | ⚠️ Không bắt buộc | Thay bằng `CacheService` in-memory (interface tách biệt, đổi sang Redis chỉ cần viết thêm 1 class `RedisCacheServiceImpl`, không sửa code gọi nó). Vì Duc đã quen thuộc với TTL Redis, đây là điểm cộng có thể làm thêm nếu còn thời gian, không phải yêu cầu bắt buộc để hệ thống chạy đúng |
-| ActiveMQ rời | ❌ Bỏ, dùng JMS tích hợp GlassFish | Giảm 1 hệ thống phải cài đặt/vận hành riêng |
-| JWT (Access + Refresh token) | ❌ Bỏ, dùng HttpSession | Xem `02_KIEN_TRUC_BACKEND.md` mục 2 |

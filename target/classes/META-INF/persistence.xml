@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.0" xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence
+             https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd">
+
+    <!--
+        helpdeskPU tro toi JDBC Connection Pool "jdbc/GarenaHelpdeskPool" duoc khai bao trong
+        WEB-INF/glassfish-resources.xml. Neu nhom muon khai bao pool truc tiep tren
+        GlassFish Admin Console thay vi file XML, chi can dam bao ten JNDI trung khop:
+        jdbc/GarenaHelpdesk (KHONG co hau to "DS" - phai giong het <jta-data-source> ben duoi).
+    -->
+    <persistence-unit name="helpdeskPU" transaction-type="JTA">
+        <jta-data-source>jdbc/GarenaHelpdesk</jta-data-source>
+
+        <class>com.garena.helpdesk.entity.User</class>
+        <class>com.garena.helpdesk.entity.EmailVerificationToken</class>
+        <class>com.garena.helpdesk.entity.PasswordResetToken</class>
+        <class>com.garena.helpdesk.entity.Game</class>
+        <class>com.garena.helpdesk.entity.TicketCategory</class>
+        <class>com.garena.helpdesk.entity.Ticket</class>
+        <class>com.garena.helpdesk.entity.TicketAttachment</class>
+        <class>com.garena.helpdesk.entity.TicketMessage</class>
+        <class>com.garena.helpdesk.entity.TicketHistory</class>
+        <class>com.garena.helpdesk.entity.Notification</class>
+        <class>com.garena.helpdesk.entity.Rating</class>
+        <class>com.garena.helpdesk.entity.CannedResponse</class>
+        <class>com.garena.helpdesk.entity.Purchase</class>
+        <class>com.garena.helpdesk.entity.Wallet</class>
+        <class>com.garena.helpdesk.entity.WalletTransaction</class>
+        <class>com.garena.helpdesk.entity.RefundRequest</class>
+        <class>com.garena.helpdesk.entity.Blacklist</class>
+        <class>com.garena.helpdesk.entity.IncidentTicket</class>
+        <class>com.garena.helpdesk.entity.SlaConfig</class>
+        <class>com.garena.helpdesk.entity.FaqArticle</class>
+
+        <exclude-unlisted-classes>true</exclude-unlisted-classes>
+
+        <properties>
+            <property name="jakarta.persistence.schema-generation.database.action" value="none"/>
+            <!-- Chi dinh ro dialect SQL Server (thay vi MySQL) de EclipseLink sinh dung cu phap
+                 T-SQL cho phan trang, ham ngay gio... khi can. schema-generation van la "none" nen
+                 EclipseLink KHONG tu tao bang - phai chay database/schema.sql truoc khi chay app. -->
+            <property name="eclipselink.target-database" value="SQLServer"/>
+            <property name="eclipselink.logging.level" value="INFO"/>
+            <property name="eclipselink.logging.level.sql" value="FINE"/>
+            <property name="eclipselink.logging.parameters" value="true"/>
+        </properties>
+    </persistence-unit>
+</persistence>

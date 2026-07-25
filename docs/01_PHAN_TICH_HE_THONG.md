@@ -44,34 +44,34 @@ Về mặt học thuật, đồ án còn có mục tiêu thứ 4: **minh họa �
 
 | UC | Tên | Actor | Trạng thái backend trong gói này |
 |----|-----|-------|-----------------------------------|
-| UC-01 | Đăng ký tài khoản | User | ✅ `AuthServlet /register` + email xác minh |
-| UC-02 | Đăng nhập | User | ✅ `AuthServlet /login`, session-based |
-| UC-03 | Tạo ticket mới | User | ✅ `TicketServlet POST /api/tickets` |
-| UC-04 | Theo dõi ticket | User | ✅ `TicketServlet GET /api/tickets/{id}` |
-| UC-05 | Khôi phục tài khoản (quên mật khẩu, OTP) | User | ✅ `AuthServlet /forgot-password /verify-otp /reset-password` |
-| UC-06 | Đánh giá dịch vụ | User | ✅ `RatingServlet` |
-| UC-07 | Yêu cầu hoàn tiền | User | ✅ tích hợp trong `TicketServlet` (refundRequested) + `RefundEngineService` |
-| UC-08 | Mở lại ticket | User | ✅ `TicketServlet POST /{id}/reopen` |
-| UC-09 | Xem queue ticket | Staff | ✅ `TicketServlet GET ?queue=1` |
-| UC-10 | Nhận ticket (khóa) | Staff | ✅ `TicketServlet POST /{id}/receive` → `TicketLockService` (Singleton Bean) |
-| UC-11 | Cập nhật trạng thái + Audit Log | Staff | ✅ `TicketServlet POST /{id}/status` → `AuditService` |
-| UC-12 | Gửi phản hồi bằng Canned Response | Staff | ✅ `CannedResponseServlet` + `CannedResponseService.applyMacros()` |
-| UC-13 | Escalate ticket (thủ công) | Staff | ✅ `TicketServlet POST /{id}/escalate` |
-| UC-14 | Merge ticket trùng lặp | Staff | ✅ `MergeServlet` → `MergeService` |
-| UC-15 | Tra cứu lịch sử User | Staff/Admin | ✅ `UserServlet GET /history?email=` |
-| UC-16 | Xem Analytics Dashboard | Admin | ✅ `DashboardServlet` → `DashboardService` |
-| UC-17 | Cấu hình SLA | Admin | ✅ `SlaConfigServlet` |
-| UC-18 | Override trạng thái ticket | Admin | ✅ `TicketServlet POST /{id}/override` (bắt buộc lý do) |
-| UC-19 | Xem lịch sử thay đổi ticket | Admin | ✅ nằm trong `TicketDetailDTO.history` (dùng chung `ticket_history`) |
-| UC-20 | Xuất báo cáo | Admin | ✅ `ExportServlet` (CSV, có thể nâng cấp `.xlsx` bằng Apache POI) |
+| UC-01 | Đăng ký tài khoản | User |  `AuthServlet /register` + email xác minh |
+| UC-02 | Đăng nhập | User |   `AuthServlet /login`, session-based |
+| UC-03 | Tạo ticket mới | User |   `TicketServlet POST /api/tickets` |
+| UC-04 | Theo dõi ticket | User |   `TicketServlet GET /api/tickets/{id}` |
+| UC-05 | Khôi phục tài khoản (quên mật khẩu, OTP) | User |   `AuthServlet /forgot-password /verify-otp /reset-password` |
+| UC-06 | Đánh giá dịch vụ | User |   `RatingServlet` |
+| UC-07 | Yêu cầu hoàn tiền | User |   tích hợp trong `TicketServlet` (refundRequested) + `RefundEngineService` |
+| UC-08 | Mở lại ticket | User |   `TicketServlet POST /{id}/reopen` |
+| UC-09 | Xem queue ticket | Staff |   `TicketServlet GET ?queue=1` |
+| UC-10 | Nhận ticket (khóa) | Staff |   `TicketServlet POST /{id}/receive` → `TicketLockService` (Singleton Bean) |
+| UC-11 | Cập nhật trạng thái + Audit Log | Staff |   `TicketServlet POST /{id}/status` → `AuditService` |
+| UC-12 | Gửi phản hồi bằng Canned Response | Staff |   `CannedResponseServlet` + `CannedResponseService.applyMacros()` |
+| UC-13 | Escalate ticket (thủ công) | Staff |   `TicketServlet POST /{id}/escalate` |
+| UC-14 | Merge ticket trùng lặp | Staff |   `MergeServlet` → `MergeService` |
+| UC-15 | Tra cứu lịch sử User | Staff/Admin |   `UserServlet GET /history?email=` |
+| UC-16 | Xem Analytics Dashboard | Admin |   `DashboardServlet` → `DashboardService` |
+| UC-17 | Cấu hình SLA | Admin |   `SlaConfigServlet` |
+| UC-18 | Override trạng thái ticket | Admin |   `TicketServlet POST /{id}/override` (bắt buộc lý do) |
+| UC-19 | Xem lịch sử thay đổi ticket | Admin |   nằm trong `TicketDetailDTO.history` (dùng chung `ticket_history`) |
+| UC-20 | Xuất báo cáo | Admin |   `ExportServlet` (CSV, có thể nâng cấp `.xlsx` bằng Apache POI) |
 
 **20/20 Use Case trong tài liệu Actor/UC đều có Servlet + Service tương ứng.** Ngoài ra gói này bổ sung thêm 2 use case *ẩn* (có trong prototype/UI nhưng không được đặt mã UC chính thức — xem mục 5):
 
 | UC bổ sung | Tên | Backend |
 |---|---|---|
-| UC-21 (đề xuất) | Trao đổi tin nhắn 2 chiều trên ticket | ✅ `TicketServlet POST /{id}/messages` + bảng `ticket_messages` |
-| UC-22 (đề xuất) | Tra cứu Thư viện FAQ tự phục vụ | ✅ `FaqServlet` + bảng `faq_articles` |
-| UC-23 (đề xuất) | Quản lý Blacklist + Filter | ✅ `BlacklistServlet` + `TicketBlacklistFilter` |
+| UC-21 (đề xuất) | Trao đổi tin nhắn 2 chiều trên ticket |   `TicketServlet POST /{id}/messages` + bảng `ticket_messages` |
+| UC-22 (đề xuất) | Tra cứu Thư viện FAQ tự phục vụ |   `FaqServlet` + bảng `faq_articles` |
+| UC-23 (đề xuất) | Quản lý Blacklist + Filter |   `BlacklistServlet` + `TicketBlacklistFilter` |
 
 ### 2.3 9 Business Feature + 4 System Feature (tài liệu 1)
 
@@ -93,7 +93,7 @@ Về mặt học thuật, đồ án còn có mục tiêu thứ 4: **minh họa �
 | | Blacklist CRUD | Stateless | `BlacklistServiceImpl` |
 | | Filter | `jakarta.servlet.Filter` | `TicketBlacklistFilter` |
 
-> Ghi chú: tài liệu gốc đề xuất dùng **Stateful Session Bean** cho "Account Recovery multi-step". Trong bản hiện thực, luồng UC-05 (quên mật khẩu) được đơn giản hóa thành 3 bước **không trạng thái** (forgot → verify-otp → reset, mỗi bước tự chứa đủ thông tin qua OTP/token) thay vì giữ Stateful Bean xuyên suốt phiên làm việc. Xem lý do tại mục 7 (Lỗi thiết kế / quyết định thay đổi).
+
 
 ### 2.4 Quy trình nghiệp vụ tổng thể (End-to-End)
 
@@ -143,14 +143,14 @@ Chi tiết luồng của cả 20 UC + 9 BF + 4 SF được trình bày trực ti
 
 | Tầng | Trạng thái |
 |------|------------|
-| Entity (JPA) | ✅ 20/20 bảng |
-| DAO | ✅ 20/20 entity (12 DAO có query riêng, 6 entity đơn giản dùng `GenericJpaDao`, 2 entity token dùng DAO riêng) |
-| Service | ✅ 18 service bao phủ toàn bộ BF/SF/UC |
-| Controller (Servlet) | ✅ 15 servlet |
-| Filter/Listener | ✅ 3 filter, 1 listener |
-| DTO/Mapper | ✅ 18 DTO, 6 mapper |
-| Database script | ✅ đầy đủ DDL + sample data + view + procedure + trigger |
-| JSP UI | ✅ **20/20 màn hình có logic AJAX hoạt động thật**, gọi đúng các API đã liệt kê trong `docs/09_API_LIST.md`. Giao diện dùng Bootstrap mặc định, nhóm có thể tự trau chuốt CSS chi tiết theo đúng màu sắc/bố cục của Figma prototype nếu muốn đẹp hơn cho buổi bảo vệ — phần logic/dữ liệu đã đầy đủ |
+| Entity (JPA) |   20/20 bảng |
+| DAO |   20/20 entity (12 DAO có query riêng, 6 entity đơn giản dùng `GenericJpaDao`, 2 entity token dùng DAO riêng) |
+| Service |   18 service bao phủ toàn bộ BF/SF/UC |
+| Controller (Servlet) |   15 servlet |
+| Filter/Listener |   3 filter, 1 listener |
+| DTO/Mapper |   18 DTO, 6 mapper |
+| Database script |   đầy đủ DDL + sample data + view + procedure + trigger |
+| JSP UI |   **20/20 màn hình có logic AJAX hoạt động thật**, gọi đúng các API đã liệt kê trong `docs/09_API_LIST.md`. Giao diện dùng Bootstrap mặc định, nhóm có thể tự trau chuốt CSS chi tiết theo đúng màu sắc/bố cục của Figma prototype nếu muốn đẹp hơn cho buổi bảo vệ — phần logic/dữ liệu đã đầy đủ |
 
 ## 5. Chức năng còn thiếu trong tài liệu gốc (đã bổ sung trong gói này)
 

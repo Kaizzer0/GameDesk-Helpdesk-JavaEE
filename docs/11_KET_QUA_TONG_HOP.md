@@ -84,24 +84,5 @@ Xem đầy đủ 9 lỗi/mâu thuẫn thiết kế tại `01_PHAN_TICH_HE_THONG.
 2. Quy tắc hoàn tiền tự động mâu thuẫn giữa tài liệu (14 ngày + 2 giờ chơi) và prototype thật (ngưỡng 500.000đ) — đã chọn prototype làm chuẩn.
 3. `childTicketIds[]` vi phạm 1NF — đã thay bằng khóa ngoại tự tham chiếu.
 
-## 13. Roadmap đề xuất cho nhóm 3 người (theo đúng phân công trong tài liệu gốc)
 
-| Giai đoạn | Thành viên 1 (Module User) | Thành viên 2 (Staff/Business Logic) | Thành viên 3 (Admin/Security) |
-|---|---|---|---|
-| Tuần 1 | Chạy thử `mvn compile`, sửa lỗi cú pháp nếu có; hoàn thiện JSP `user-create-ticket`, `user-ticket-detail` | Hoàn thiện JSP `staff-workspace`, `staff-merge`, `staff-history`; test `RefundEngineService`, `TicketLockService` | Hoàn thiện JSP `admin-accounts`, `admin-audit`; test `BlacklistService`, `DashboardService` |
-| Tuần 2 | Test end-to-end UC-01 → UC-08 | Test end-to-end UC-09 → UC-14; cấu hình JMS thật (`glassfish-resources.xml`) | Test end-to-end UC-15 → UC-20; viết slide bảo vệ đồ án dựa trên `docs/` |
-| Tuần 3 | Buổi tổng duyệt chung — chạy thử toàn bộ 23 UC theo checklist Phần 14 dưới đây | | |
 
-## 14. Checklist trước khi bảo vệ đồ án
-
-- [ ] `mvn clean compile` chạy không lỗi
-- [ ] Đã chạy `database/schema.sql`, `SELECT COUNT(*) FROM users;` trả về ≥ 4
-- [ ] Deploy thành công lên GlassFish 8.0+, truy cập `http://localhost:8080/gamedesk-helpdesk/login` thấy trang đăng nhập
-- [ ] Đăng nhập được cả 3 vai trò (admin/staff/user) bằng tài khoản demo
-- [ ] Tạo ticket mới (UC-03) → thấy ticket xuất hiện trong `staff-queue` (xác nhận JMS/ hoạt động)
-- [ ] Staff nhận ticket (UC-10) → mở 2 tab trình duyệt, thử nhận cùng 1 ticket bằng 2 tài khoản Staff khác nhau → tab thứ 2 phải báo lỗi 409 (xác nhận Singleton Lock hoạt động)
-- [ ] Đánh giá dịch vụ (UC-06) sau khi ticket RESOLVED → ticket chuyển CLOSED
-- [ ] Admin xem Dashboard (UC-16) → số liệu khớp với dữ liệu vừa test
-- [ ] Admin đổi cấu hình SLA (UC-17) → tạo ticket mới → `sla_deadline` phản ánh đúng giờ mới cấu hình
-- [ ] Export CSV (UC-20) tải xuống được, mở bằng Excel đọc đúng tiếng Việt (không bị lỗi font)
-- [ ] Đã đọc và có thể giải thích được cả 9 mục trong bảng "Lỗi thiết kế" (`01_...md` mục 7) trước hội đồng — đây thường là phần được hỏi nhiều nhất khi bảo vệ đồ án

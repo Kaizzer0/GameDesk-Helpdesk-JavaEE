@@ -100,7 +100,7 @@ erDiagram
     }
     RATINGS {
         bigint id PK
-        bigint ticket_id FK UK
+        bigint ticket_id FK,UK
         bigint staff_id FK
         tinyint score
     }
@@ -125,7 +125,7 @@ erDiagram
     }
     REFUND_REQUESTS {
         bigint id PK
-        bigint ticket_id FK UK
+        bigint ticket_id FK,UK
         decimal amount
         enum result
     }
@@ -137,7 +137,7 @@ erDiagram
     }
     INCIDENT_TICKETS {
         bigint id PK
-        bigint master_ticket_id FK UK
+        bigint master_ticket_id FK,UK
         text resolution
     }
     SLA_CONFIGS {
@@ -163,5 +163,3 @@ erDiagram
         varchar token UK
     }
 ```
-
-**Ghi chú:** Không có bảng trung gian N-N nào trong thiết kế này — xem giải thích tại `04_THIET_KE_DATABASE.md` mục 3.
