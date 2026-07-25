@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE resources PUBLIC "-//GlassFish.org//DTD GlassFish Application Server 3.1 Resource Definitions//EN" "http://glassfish.org/dtds/glassfish-resources_1_5.dtd">
+<resources>
+
+    <!--
+        DA CHUYEN TU MySQL SANG SQL SERVER.
+        Can copy file driver "mssql-jdbc-13.4.0.jre11.jar" (Microsoft JDBC Driver for SQL Server,
+        tai tai https://learn.microsoft.com/sql/connect/jdbc/download-microsoft-jdbc-driver-for-sql-server)
+        vao <thu muc cai GlassFish>/glassfish/domains/domain1/lib/ext/ - xem docs/12 muc A6.
+
+        datasource-classname dung XA (SQLServerXADataSource) de dam bao Ticket duoc ghi vao DB
+        va thong bao duoc day vao JMS Queue trong CUNG 1 giao dich toan cuc (giong cach lam voi
+        MySQL truoc day). CHU Y: XA voi SQL Server can bat MS DTC (Distributed Transaction
+        Coordinator) va cai extended stored procedure xp_sqljdbc_xa_install - xem huong dan chi
+        tiet o docs/12_HUONG_DAN_TRIEN_KHAI_TUNG_BUOC.md muc A7. Neu khong muon cau hinh MS DTC,
+        doi sang khoi "PHUONG AN DON GIAN HON" da comment san ben duoi.
+    -->
+    <jdbc-connection-pool name="GarenaHelpdeskPool"
+                          res-type="javax.sql.XADataSource"
+                          datasource-classname="com.microsoft.sqlserver.jdbc.SQLServerXADataSource"
+                          is-isolation-level-guaranteed="false">
+        <property name="serverName" value="localhost"/>
+        <property name="portNumber" value="1433"/>
+        <property name="databaseName" value="garena_helpdesk"/>
+        <property name="user" value="sa"/>
+        <property name="password" value="123456"/>
+        <property name="encrypt" value="false"/>
+        <property name="trustServerCertificate" value="true"/>
+        <property name="sendTimeAsDatetime" value="false"/>
+    </jdbc-connection-pool>
+
+    <!--
+        PHUONG AN DON GIAN HON (khong can MS DTC) - neu deploy bao loi lien quan "XA control
+        connection" hoac "MSDTC", xoa khoi jdbc-connection-pool ben tren va bo comment khoi ben
+        duoi (doi res-type sang javax.sql.DataSource, datasource-classname sang SQLServerDataSource).
+        GlassFish van cho phep 1 resource khong-XA tham gia chung giao dich JTA voi JMS Queue XA
+        (co che "Last Agent Optimization"), nen ticket + thong bao van dong bo, chi mat kha nang
+        rollback 2-pha that su hiem khi xay ra loi nua chung giua luc ghi DB va gui JMS.
+
+    <jdbc-connection-pool name="GarenaHelpdeskPool"
+                          res-type="javax.sql.DataSource"
+                          datasource-classname="com.microsoft.sqlserver.jdbc.SQLServerDataSource"
+                          is-isolation-level-guaranteed="false">
+        <property name="serverName" value="localhost"/>
+        <property name="portNumber" value="1433"/>
+        <property name="databaseName" value="garena_helpdesk"/>
+        <property name="user" value="sa"/>
+        <property name="password" value="Qwert@12"/>
+        <property name="encrypt" value="false"/>
+        <property name="trustServerCertificate" value="true"/>
+    </jdbc-connection-pool>
+    -->
+
+    <!-- JNDI name PHAI khop chinh xac voi <jta-data-source> trong META-INF/persistence.xml,
+         neu khong GlassFish deploy duoc nhung EJB tra cuu persistence context se loi
+         "javax.naming.NameNotFoundException" ngay request dau tien cham DB. -->
+    <jdbc-resource pool-name="GarenaHelpdeskPool" jndi-name="jdbc/GarenaHelpdesk"/>
+
+    <admin-object-resource
+            res-type="jakarta.jms.Queue"
+            res-adapter="jmsra"
+            jndi-name="jms/TicketQueue">
+        <property name="Name" value="TicketQueue"/>
+    </admin-object-resource>
+
+    <connector-connection-pool name="TicketQueueFactoryPool"
+                                connection-definition-name="jakarta.jms.ConnectionFactory"
+                                resource-adapter-name="jmsra"/>
+    
+    <connector-resource pool-name="TicketQueueFactoryPool" jndi-name="jms/TicketQueueFactory"/>
+
+</resources>

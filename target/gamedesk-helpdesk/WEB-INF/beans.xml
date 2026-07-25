@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Kich hoat CDI (Weld) tren GlassFish 8+ / Jakarta EE 11 de container quet va quan ly cac bean
+    @ApplicationScoped trong goi com.garena.helpdesk.websocket (ChatSocketRegistry,
+    NotificationSocketRegistry). Cac EJB (@Stateless, @Singleton) trong du an KHONG can beans.xml
+    de hoat dong, nhung @Inject cua CDI vao/ra cac lop khong phai EJB (vi du @ServerEndpoint)
+    can WAR nay duoc nhan dien la 1 "bean archive" ro rang - de bean-discovery-mode="all" cho chac
+    chan, tranh truong hop container bo qua quet ngam dinh (implicit bean archive) o mot so cau
+    hinh GlassFish.
+-->
+<beans xmlns="https://jakarta.ee/xml/ns/jakartaee"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+       https://jakarta.ee/xml/ns/jakartaee/beans_4_0.xsd"
+       bean-discovery-mode="all">
+</beans>

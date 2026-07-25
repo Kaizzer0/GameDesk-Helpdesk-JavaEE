@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.garena</groupId>
+    <artifactId>gamedesk-helpdesk</artifactId>
+    <version>1.0.0</version>
+    <packaging>war</packaging>
+    <name>GameDesk - Garena IT Helpdesk Ticket Management</name>
+
+    <properties>
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <failOnMissingWebXml>false</failOnMissingWebXml>
+        <lombok.version>1.18.42</lombok.version>
+    </properties>
+
+    <dependencies>
+
+        <!-- Jakarta EE 11 Full Profile API (namespace jakarta.*) - dung dung runtime cua GlassFish 8.0+.
+             scope=provided vi GlassFish DA CO SAN cac API nay, khong dong goi vao file WAR. -->
+        <dependency>
+    <groupId>jakarta.platform</groupId>
+    <artifactId>jakarta.jakartaee-api</artifactId>
+    <version>11.0.0</version>
+    <scope>provided</scope>
+        </dependency>
+
+        <!-- Lombok: giam boilerplate getter/setter/constructor cho 20 entity + DTO.
+             CAN cai plugin "Lombok Support for NetBeans" tu Tools > Plugins de IDE khong bao loi
+             gia (do bien "khong co getter") - Maven build/GlassFish deploy van chay dung du KHONG
+             co plugin, vi annotation processing xay ra luc compile, khong phu thuoc IDE. -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>${lombok.version}</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- Bam mat khau -->
+        <dependency>
+            <groupId>org.mindrot</groupId>
+            <artifactId>jbcrypt</artifactId>
+            <version>0.4</version>
+        </dependency>
+
+        <!-- Gui email xac minh / OTP (EmailServiceImpl) - ban Jakarta Mail (namespace jakarta.mail),
+             tuong thich voi GlassFish 8 / Jakarta EE 11. -->
+        <dependency>
+            <groupId>com.sun.mail</groupId>
+            <artifactId>jakarta.mail</artifactId>
+            <version>2.0.1</version>
+        </dependency>
+
+        <!-- Test -->
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>4.13.2</version>
+            <scope>test</scope>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+        <finalName>gamedesk-helpdesk</finalName>
+        <plugins>
+            <plugin>
+    <groupId>org.apache.maven.plugins</groupId>
+    <artifactId>maven-compiler-plugin</artifactId>
+    <version>3.14.0</version>
+
+    <configuration>
+        <release>21</release>
+
+        <annotationProcessorPaths>
+            <path>
+                <groupId>org.projectlombok</groupId>
+                <artifactId>lombok</artifactId>
+                <version>${lombok.version}</version>
+            </path>
+        </annotationProcessorPaths>
+    </configuration>
+</plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+                <version>3.4.0</version>
+                <configuration>
+                    <failOnMissingWebXml>false</failOnMissingWebXml>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>
