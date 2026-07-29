@@ -32,6 +32,7 @@ import com.garena.helpdesk.service.AuditService;
 import com.garena.helpdesk.service.NotificationService;
 import com.garena.helpdesk.service.RefundEngineService;
 import com.garena.helpdesk.service.TicketLockService;
+import com.garena.helpdesk.service.TicketRoutingService;
 import com.garena.helpdesk.service.TicketService;
 import com.garena.helpdesk.util.TicketCodeGenerator;
 import com.garena.helpdesk.util.JsonUtil;
@@ -63,6 +64,7 @@ public class TicketServiceImpl implements TicketService {
     @EJB private NotificationService notificationService;
     @EJB private TicketLockService ticketLockService;
     @EJB private RefundEngineService refundEngineService;
+    @EJB private TicketRoutingService ticketRoutingService;
 
     @PersistenceContext(unitName = "helpdeskPU")
     private EntityManager em;
@@ -122,8 +124,8 @@ public class TicketServiceImpl implements TicketService {
 
         auditService.log(ticket, user, "Tao ticket moi", null, ticket.getStatus().name(), null);
 
- // gui JMS message de MDB dieu phoi bat dong bo, KHONG block response nay.
-        jmsContext.createProducer().send(ticketQueue, ticket.getId());
+ // Do moi truong chua cau hinh JMS, goi truc tiep (dong bo)
+        ticketRoutingService.assignBestStaff(ticket.getId());
 
  // neu co yeu cau hoan tien, cham dut o day: Refund Engine tu quyet dinh duyet/tu choi/cho duyet.
         if (Boolean.TRUE.equals(request.getRefundRequested())) {

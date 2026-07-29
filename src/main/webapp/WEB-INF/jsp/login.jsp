@@ -39,7 +39,7 @@
 
             <hr class="auth-divider">
             <div class="auth-demo-box">
-                Tai khoan demo (xem docs/04)<br>
+                Tai khoan demo<br>
                 admin@garena-helpdesk.vn / Admin@123<br>
                 staff@garena-helpdesk.vn / Staff@123<br>
                 user@garena-helpdesk.vn / User@123
