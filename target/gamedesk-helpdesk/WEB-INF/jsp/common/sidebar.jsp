@@ -19,4 +19,4 @@
     <button type="button" class="sidebar-logout-btn" id="sbLogout">Dang xuat</button>
   </div>
 </div>
-<script src="${pageContext.request.contextPath}/js/sidebar.js"></script>
+<script src="${pageContext.request.contextPath}/js/sidebar.js?v=2"></script>

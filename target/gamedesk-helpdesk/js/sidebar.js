@@ -115,7 +115,8 @@ window.GameDesk = window.GameDesk || {};
     USER: [
       { items: [
           { label: 'Ticket cua toi', href: '/user-dashboard' },
-          { label: 'Tao ticket', href: '/user-create-ticket' }
+          { label: 'Tao ticket', href: '/user-create-ticket' },
+          { label: 'Vi cua toi', href: '/user-wallet' }
       ]},
       { title: 'Ho tro', items: [
           { label: 'Thu vien FAQ', href: '/user-knowledge-base' },

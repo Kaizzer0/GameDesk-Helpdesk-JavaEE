@@ -23,6 +23,7 @@ com\garena\helpdesk\entity\Priority.class
 com\garena\helpdesk\dao\PasswordResetTokenDao.class
 com\garena\helpdesk\dao\TicketHistoryDao.class
 com\garena\helpdesk\service\impl\WalletServiceImpl.class
+com\garena\helpdesk\dto\WalletTransactionDTO$WalletTransactionDTOBuilder.class
 com\garena\helpdesk\controller\NotificationServlet.class
 com\garena\helpdesk\dao\UserDao.class
 com\garena\helpdesk\service\impl\RatingServiceImpl.class
@@ -78,6 +79,7 @@ com\garena\helpdesk\dto\NotificationDTO$NotificationDTOBuilder.class
 com\garena\helpdesk\entity\Purchase$PurchaseBuilder.class
 com\garena\helpdesk\entity\WalletTransaction$WalletTransactionBuilder.class
 com\garena\helpdesk\service\impl\InMemoryCacheServiceImpl.class
+com\garena\helpdesk\dto\WalletDTO$WalletDTOBuilder.class
 com\garena\helpdesk\dao\BaseDao.class
 com\garena\helpdesk\dto\DashboardStatsDTO$DashboardStatsDTOBuilder.class
 com\garena\helpdesk\exception\NotFoundException.class
@@ -101,6 +103,7 @@ com\garena\helpdesk\dto\TicketDetailDTO.class
 com\garena\helpdesk\dao\impl\PasswordResetTokenDaoImpl.class
 com\garena\helpdesk\entity\TicketHistory$TicketHistoryBuilder.class
 com\garena\helpdesk\service\impl\DashboardServiceImpl.class
+com\garena\helpdesk\dto\WalletTransactionDTO.class
 com\garena\helpdesk\dao\impl\EmailVerificationTokenDaoImpl.class
 com\garena\helpdesk\entity\FaqArticle$FaqArticleBuilder.class
 com\garena\helpdesk\service\CacheService.class
@@ -133,6 +136,7 @@ com\garena\helpdesk\exception\ForbiddenException.class
 com\garena\helpdesk\controller\DashboardServlet.class
 com\garena\helpdesk\dto\StaffWorkloadDTO$StaffWorkloadDTOBuilder.class
 com\garena\helpdesk\entity\Blacklist$BlacklistBuilder.class
+com\garena\helpdesk\controller\WalletServlet.class
 com\garena\helpdesk\dao\SlaConfigDao.class
 com\garena\helpdesk\entity\FaqArticle.class
 com\garena\helpdesk\service\impl\NotificationServiceImpl.class
@@ -181,6 +185,7 @@ com\garena\helpdesk\service\impl\SlaConfigServiceImpl.class
 com\garena\helpdesk\util\TokenUtil.class
 com\garena\helpdesk\service\impl\TicketLockServiceImpl$LockInfo.class
 com\garena\helpdesk\service\impl\TicketLockServiceImpl.class
+com\garena\helpdesk\dto\WalletDTO.class
 com\garena\helpdesk\dto\RegisterRequest.class
 com\garena\helpdesk\controller\CatalogServlet.class
 com\garena\helpdesk\controller\ExportServlet.class

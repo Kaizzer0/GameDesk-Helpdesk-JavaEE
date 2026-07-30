@@ -16,7 +16,7 @@ import jakarta.servlet.http.HttpServletResponse;
  */
 @WebServlet(urlPatterns = {
         "/login", "/register", "/forgot-password", "/verify-otp", "/reset-password", "/verify-email",
-        "/user-dashboard", "/user-create-ticket", "/user-ticket-detail", "/user-knowledge-base",
+        "/user-dashboard", "/user-create-ticket", "/user-ticket-detail", "/user-knowledge-base", "/user-wallet",
         "/staff-queue", "/staff-workspace", "/staff-merge", "/staff-history",
         "/admin-dashboard", "/admin-settings", "/admin-accounts", "/admin-audit", "/admin-blacklist",
         "/admin-export", "/notifications"
@@ -34,6 +34,7 @@ public class PageServlet extends HttpServlet {
             Map.entry("/user-create-ticket", "user-create-ticket.jsp"),
             Map.entry("/user-ticket-detail", "user-ticket-detail.jsp"),
             Map.entry("/user-knowledge-base", "user-knowledge-base.jsp"),
+            Map.entry("/user-wallet", "user-wallet.jsp"),
             Map.entry("/staff-queue", "staff-queue.jsp"),
             Map.entry("/staff-workspace", "staff-workspace.jsp"),
             Map.entry("/staff-merge", "staff-merge.jsp"),
