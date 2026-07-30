@@ -57,7 +57,11 @@ public class WalletServiceImpl implements WalletService {
     @Override
     public void ensureWalletExists(Long userId) {
         if (!walletDao.findByUserId(userId).isPresent()) {
-            Wallet w = Wallet.builder().userId(userId).balance(BigDecimal.ZERO).build();
+            Wallet w = Wallet.builder()
+                .userId(userId)
+                .user(em.getReference(com.garena.helpdesk.entity.User.class, userId))
+                .balance(BigDecimal.ZERO)
+                .build();
             walletDao.save(w);
         }
     }
