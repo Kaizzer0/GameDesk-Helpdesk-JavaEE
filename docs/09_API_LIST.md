@@ -22,9 +22,11 @@ Xác thực bằng session cookie (`JSESSIONID`) — không cần header `Author
 |---|---|---|---|---|
 | GET | `/api/tickets?mine=1` | — | `List<TicketListItemDTO>` | UC-04 |
 | GET | `/api/tickets?queue=1&status=&priority=` | — | `List<TicketListItemDTO>` (của Staff đang đăng nhập) | UC-09 |
+| GET | `/api/tickets?status=PENDING_ASSIGNMENT` | — | `List<TicketListItemDTO>` (danh sách chờ phân công) | — |
 | GET | `/api/tickets?status=&priority=&keyword=&page=` | — | `List<TicketListItemDTO>` (tìm kiếm toàn cục) | — |
 | GET | `/api/tickets/{id}` | — | `TicketDetailDTO` | UC-04 |
-| POST | `/api/tickets` | `TicketCreateRequest` | `TicketDetailDTO` | UC-03, UC-07 (nếu refundRequested) |
+| POST | `/api/tickets` | `TicketCreateRequest` | `TicketDetailDTO` (Lưu ý: status=PENDING_ASSIGNMENT, không tự động gán) | UC-03, UC-07 (nếu refundRequested) |
+| POST | `/api/tickets/{id}/assign` | `{staffId}` | — | Quản trị viên thủ công phân công vé |
 | POST | `/api/tickets/{id}/receive` | — | — | UC-10 |
 | POST | `/api/tickets/{id}/release` | — | — | |
 | POST | `/api/tickets/{id}/status` | `{status, reason}` | — | UC-11 |

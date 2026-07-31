@@ -124,6 +124,17 @@ public class TicketServlet extends BaseServlet {
                     writeOk(resp, "Da override trang thai (UC-18)", null);
                     break;
                 }
+                case "assign": {
+                    if (!"ADMIN".equals(current.getRole())) {
+                        writeError(resp, new com.garena.helpdesk.exception.ForbiddenException("Chi Admin moi co quyen phan cong ticket cho Staff"));
+                        break;
+                    }
+                    Map<String, Object> body = readJsonBody(req, Map.class);
+                    Long staffId = ((Number) body.get("staffId")).longValue();
+                    ticketService.assignToStaff(ticketId, current.getId(), staffId);
+                    writeOk(resp, "Da phan cong ticket cho Staff", null);
+                    break;
+                }
                 default:
                     resp.sendError(404, "Action khong hop le: " + action);
             }

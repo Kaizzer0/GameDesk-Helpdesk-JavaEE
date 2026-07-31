@@ -160,7 +160,7 @@ INSERT INTO tickets (ticket_code, user_id, game_id, category_id, staff_id, title
  'MEDIUM', 1, 'CLOSED',   DATEADD(HOUR, 8, SYSDATETIME()),  DATEADD(DAY, -7, SYSDATETIME())), -- id 3
 (N'TK-20260704-001', 8, 1, 3, NULL, N'Game bi crash khi vao tran',
  N'Game tu dong thoat ra man hinh chinh moi khi vao duoc khoang 2 phut trong tran dau.',
- 'LOW', 1, 'NEW',        DATEADD(HOUR, 24, SYSDATETIME()), DATEADD(DAY, -1, SYSDATETIME())), -- id 4
+ 'LOW', 1, 'PENDING_ASSIGNMENT',        DATEADD(HOUR, 24, SYSDATETIME()), DATEADD(DAY, -1, SYSDATETIME())), -- id 4
 (N'TK-20260705-001', 9, 4, 1, 4, N'Da thanh toan nhung khong nhan duoc UC',
  N'Toi da chuyen khoan thanh cong nhung sau 30 phut van chua thay UC cong vao tai khoan game.',
  'HIGH', 2, 'PENDING',    DATEADD(HOUR, 4, SYSDATETIME()),  DATEADD(DAY, -3, SYSDATETIME())), -- id 5
@@ -184,7 +184,7 @@ INSERT INTO tickets (ticket_code, user_id, game_id, category_id, staff_id, title
  'MEDIUM', 1, 'MERGED',   DATEADD(HOUR, 8, SYSDATETIME()),  DATEADD(HOUR, -18, SYSDATETIME())), -- id 11 (bi gop vao id 10)
 (N'TK-20260711-001', 8, 5, 4, NULL, N'Hoi ve chuong trinh doi thuong',
  N'Toi muon hoi chi tiet dieu kien tham gia chuong trinh doi thuong thang nay.',
- 'LOW', 1, 'NEW',         DATEADD(HOUR, 24, SYSDATETIME()), DATEADD(HOUR, -5, SYSDATETIME())), -- id 12
+ 'LOW', 1, 'PENDING_ASSIGNMENT',         DATEADD(HOUR, 24, SYSDATETIME()), DATEADD(HOUR, -5, SYSDATETIME())), -- id 12
 (N'TK-20260712-001', 9, 1, 2, 5, N'Quen ten dang nhap tai khoan',
  N'Toi con nho email nhung khong nho duoc ten hien thi tai khoan de khoi phuc.',
  'MEDIUM', 1, 'OPEN',     DATEADD(HOUR, 8, SYSDATETIME()),  DATEADD(HOUR, -10, SYSDATETIME())), -- id 13

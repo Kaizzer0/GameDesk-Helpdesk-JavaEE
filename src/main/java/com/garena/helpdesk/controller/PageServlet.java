@@ -19,7 +19,7 @@ import jakarta.servlet.http.HttpServletResponse;
         "/user-dashboard", "/user-create-ticket", "/user-ticket-detail", "/user-knowledge-base", "/user-wallet",
         "/staff-queue", "/staff-workspace", "/staff-merge", "/staff-history",
         "/admin-dashboard", "/admin-settings", "/admin-accounts", "/admin-audit", "/admin-blacklist",
-        "/admin-export", "/notifications"
+        "/admin-export", "/admin-ticket-assignment", "/notifications"
 })
 public class PageServlet extends HttpServlet {
 
@@ -45,6 +45,7 @@ public class PageServlet extends HttpServlet {
             Map.entry("/admin-audit", "admin-audit.jsp"),
             Map.entry("/admin-blacklist", "admin-blacklist.jsp"),
             Map.entry("/admin-export", "admin-export.jsp"),
+            Map.entry("/admin-ticket-assignment", "admin-ticket-assignment.jsp"),
             Map.entry("/notifications", "notifications.jsp")
     );
 

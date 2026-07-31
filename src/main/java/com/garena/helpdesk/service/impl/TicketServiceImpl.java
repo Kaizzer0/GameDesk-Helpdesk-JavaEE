@@ -99,7 +99,7 @@ public class TicketServiceImpl implements TicketService {
                 .ticketCode(TicketCodeGenerator.next())
                 .user(user).game(game).category(category)
                 .title(request.getTitle()).description(request.getDescription())
-                .priority(priority).escalationLevel(1).status(TicketStatus.NEW)
+                .priority(priority).escalationLevel(1).status(TicketStatus.PENDING_ASSIGNMENT)
                 .slaDeadline(LocalDateTime.now().plusHours(slaHours))
                 .refundRequested(Boolean.TRUE.equals(request.getRefundRequested()))
                 .build();
@@ -124,8 +124,8 @@ public class TicketServiceImpl implements TicketService {
 
         auditService.log(ticket, user, "Tao ticket moi", null, ticket.getStatus().name(), null);
 
- // Do moi truong chua cau hinh JMS, goi truc tiep (dong bo)
-        ticketRoutingService.assignBestStaff(ticket.getId());
+ // KHONG con tu dong gan Staff - chi bao cho Admin biet co ticket moi dang cho phan cong
+        ticketRoutingService.notifyAdminsNewTicket(ticket.getId());
 
  // neu co yeu cau hoan tien, cham dut o day: Refund Engine tu quyet dinh duyet/tu choi/cho duyet.
         if (Boolean.TRUE.equals(request.getRefundRequested())) {
@@ -268,5 +268,10 @@ public class TicketServiceImpl implements TicketService {
         ticketDao.update(ticket);
 
         auditService.log(ticket, admin, "Admin Override trang thai ticket (UC-18)", old.name(), newStatus.name(), reason);
+    }
+
+    @Override
+    public void assignToStaff(Long ticketId, Long adminUserId, Long staffId) {
+        ticketRoutingService.assignToStaff(ticketId, staffId, adminUserId);
     }
 }

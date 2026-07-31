@@ -32,4 +32,6 @@ public interface TicketService {
 
     /** UC-18 - Admin ep doi trang thai (Override), luon phai co ly do va duoc ghi audit rieng. */
     void overrideStatus(Long ticketId, Long adminUserId, TicketStatus newStatus, String reason);
+
+    void assignToStaff(Long ticketId, Long adminUserId, Long staffId);
 }

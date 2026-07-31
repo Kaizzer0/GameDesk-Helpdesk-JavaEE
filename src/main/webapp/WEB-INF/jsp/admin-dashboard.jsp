@@ -38,8 +38,8 @@
 <script>
 var ctx = '${pageContext.request.contextPath}';
 
-var STATUS_LABELS = { NEW:'Moi', OPEN:'Dang mo', PENDING:'Cho xu ly', RESOLVED:'Da giai quyet', CLOSED:'Da dong', MERGED:'Da gop' };
-var STATUS_COLORS = { NEW:'#3730a3', OPEN:'#1d4ed8', PENDING:'#92400e', RESOLVED:'#15803d', CLOSED:'#374151', MERGED:'#7e22ce' };
+var STATUS_LABELS = { PENDING_ASSIGNMENT:'Cho phan cong', NEW:'Moi', OPEN:'Dang mo', PENDING:'Cho xu ly', RESOLVED:'Da giai quyet', CLOSED:'Da dong', MERGED:'Da gop' };
+var STATUS_COLORS = { PENDING_ASSIGNMENT:'#b91c1c', NEW:'#3730a3', OPEN:'#1d4ed8', PENDING:'#92400e', RESOLVED:'#15803d', CLOSED:'#374151', MERGED:'#7e22ce' };
 var PRIORITY_LABELS = { LOW:'Thap', MEDIUM:'Trung binh', HIGH:'Cao' };
 var PRIORITY_COLORS = { LOW:'#374151', MEDIUM:'#92400e', HIGH:'#b91c1c' };
 

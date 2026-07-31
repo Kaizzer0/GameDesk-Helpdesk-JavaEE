@@ -77,7 +77,7 @@ public class TicketDaoImpl extends AbstractJpaDao<Ticket, Long> implements Ticke
     @Override
     public List<Ticket> findUnassignedBreachingSla(LocalDateTime now) {
         return em.createQuery(
-                "SELECT t FROM Ticket t WHERE t.staff IS NULL AND t.status = com.garena.helpdesk.entity.TicketStatus.NEW " +
+                "SELECT t FROM Ticket t WHERE t.staff IS NULL AND t.status = com.garena.helpdesk.entity.TicketStatus.PENDING_ASSIGNMENT " +
                 "AND t.slaDeadline < :now", Ticket.class)
                 .setParameter("now", now).getResultList();
     }

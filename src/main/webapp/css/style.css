@@ -319,6 +319,7 @@ table.table-sm tbody td, table.table-sm thead th { padding: var(--space-2) var(-
     letter-spacing: .01em;
 }
 
+.badge-status-pending-assignment { background: var(--danger-bg); color: var(--danger); }
 .badge-status-new      { background: var(--info-bg);    color: var(--info); }
 .badge-status-open     { background: #dbeafe;           color: #1d4ed8; }
 .badge-status-pending  { background: var(--warning-bg); color: var(--warning); }

@@ -33,7 +33,7 @@ public class TicketRoutingMDB implements MessageListener {
         try {
             if (message instanceof ObjectMessage) {
                 Long ticketId = (Long) ((ObjectMessage) message).getObject();
-                ticketRoutingService.assignBestStaff(ticketId);
+                ticketRoutingService.notifyAdminsNewTicket(ticketId);
             }
         } catch (Exception e) {
             LOGGER.log(Level.SEVERE, "Loi xu ly TicketRoutingMDB", e);

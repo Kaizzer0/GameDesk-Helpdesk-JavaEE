@@ -85,6 +85,7 @@
 window.GameDesk = window.GameDesk || {};
 (function () {
   var STATUS_MAP = {
+    PENDING_ASSIGNMENT: { cls: 'badge-status-pending-assignment', label: 'Cho phan cong' },
     NEW:      { cls: 'badge-status-new',      label: 'Moi' },
     OPEN:     { cls: 'badge-status-open',     label: 'Dang mo' },
     PENDING:  { cls: 'badge-status-pending',  label: 'Cho xu ly' },
@@ -137,6 +138,7 @@ window.GameDesk = window.GameDesk || {};
     ADMIN: [
       { title: 'Quan ly', items: [
           { label: 'Dashboard', href: '/admin-dashboard' },
+          { label: 'Phan cong ticket', href: '/admin-ticket-assignment' },
           { label: 'Xuat bao cao', href: '/admin-export' },
           { label: 'Blacklist', href: '/admin-blacklist' },
           { label: 'Tai khoan', href: '/admin-accounts' },

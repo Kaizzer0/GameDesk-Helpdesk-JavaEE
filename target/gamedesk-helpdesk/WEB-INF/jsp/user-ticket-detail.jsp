@@ -50,7 +50,7 @@ function load(){
       '<div><h1>' + escapeHtml(t.ticketCode) + ' - ' + escapeHtml(t.title) + '</h1>'
       + '<p class="page-subtitle">' + escapeHtml(t.description) + '</p></div>'
       + '<div class="page-header-actions">' + GameDesk.statusBadge(t.status) + ' ' + GameDesk.priorityBadge(t.priority)
-      + (t.staffName ? ' <span class="text-muted small">Nhan vien: ' + escapeHtml(t.staffName) + '</span>' : ' <span class="text-muted small">Chua co nhan vien nhan</span>')
+      + (t.staffName ? ' <span class="text-muted small">Nhan vien ' + '</span>' : ' <span class="text-muted small">Chua co nhan vien nhan</span>')
       + '</div>';
 
     var thread = '';
